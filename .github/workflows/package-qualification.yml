@@ -1,0 +1,30 @@
+name: OPERANT package qualification
+on:
+  push:
+    branches: [main]
+    paths: ['package.json','sdk.mjs','cli.mjs','capabilities.mjs','capabilities.test.mjs','.github/workflows/package-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - name: Qualify install from real tarball
+        run: |
+          npm pack --pack-destination /tmp
+          mkdir -p /tmp/operant-client
+          npm install --prefix /tmp/operant-client --ignore-scripts /tmp/noetfield-operant-0.4.0.tgz
+          cd /tmp/operant-client
+          node --input-type=module -e 'import {catalog,execute} from "@noetfield/operant/capabilities"; if(catalog.length!==120)throw Error("catalog mismatch"); if(!(await execute("invoice-check",{lines:[{quantity:2,unitMinor:10}],totalMinor:20})).valid)throw Error("execution");'
+          node --input-type=module -e 'import {Operant} from "@noetfield/operant"; if(typeof new Operant().discover!=="function")throw Error("SDK");'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: operant-installable-package
+          path: /tmp/noetfield-operant-0.4.0.tgz
