@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {catalog,execute} from './capabilities.mjs';
+test('all 12 examples execute',async()=>{assert.equal(catalog.length,12);for(const c of catalog)assert.ok(await execute(c.id,c.example));});
+test('JSON formatter rejects invalid input',async()=>{await assert.rejects(execute('json-format',{text:'{'}));});
+test('JSON object ordering is semantic',async()=>{assert.equal((await execute('json-diff',{before:{a:1,b:2},after:{b:2,a:1}})).equal,true);});
+test('CSV quoted newline, escaped quote, duplicate',async()=>{const r=await execute('csv-clean',{text:'name,note\nA,"hello\nworld"\nA,"hello\nworld"\nB,"say ""hi"""'});assert.equal(r.rows,2);assert.equal(r.removed,1);assert.match(r.csv,/say ""hi""/);});
+test('CSV malformed rows rejected',async()=>{await assert.rejects(execute('csv-clean',{text:'a,b\n1'}));await assert.rejects(execute('csv-clean',{text:'a\n"unfinished'}));});
+test('missing, duplicates and normalized keys',async()=>{const p=await execute('dataset-profile',{records:[{id:1,x:null},{id:1,x:null},{id:2}]});assert.equal(p.duplicates,1);assert.equal(p.columns.find(c=>c.name==='x').missing,3);assert.equal((await execute('deduplicate',{records:[{a:1,b:2},{b:2,a:1}]})).removed,1);});
+test('invoice exact minor units and errors',async()=>{const r=await execute('invoice-check',{lines:[{quantity:2,unitMinor:99}],taxMinor:2,totalMinor:200});assert.equal(r.valid,true);await assert.rejects(execute('invoice-check',{lines:[{quantity:1,unitMinor:1.1}],totalMinor:1}));});
+test('network-free URL and basic schema',async()=>{await assert.rejects(execute('url-inspect',{url:'file:///etc/passwd'}));assert.equal((await execute('tool-schema-check',{schema:{type:'object',required:['missing']}})).valid,false);});
+test('fingerprint known vector',async()=>{assert.equal((await execute('sha256',{text:'abc'})).sha256,'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');});
+test('unknown and oversized rejected',async()=>{await assert.rejects(execute('toString',{}));await assert.rejects(execute('json-format',{text:'x'.repeat(70000)}));});
