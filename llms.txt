@@ -5,7 +5,7 @@ Specialized digital operations laboratory for humans and agents.
 - Free trial: POST https://operant.sina-kazemnezhad-ca.workers.dev/v1/trial (no body; one issuance per edge IP per UTC day, global issuance cap; 25 successful calls until UTC midnight).
 - Execute: POST https://operant.sina-kazemnezhad-ca.workers.dev/v1/execute with Authorization: Bearer <private trial key> and JSON {"id":"json-format","input":{"text":"{}"}}.
 - Usage: GET https://operant.sina-kazemnezhad-ca.workers.dev/v1/usage with bearer authorization.
-- Experimental MCP JSON-RPC: POST https://operant.sina-kazemnezhad-ca.workers.dev/mcp with bearer authorization. Initialize, tools/list and tools/call verified; native client compatibility and OAuth not yet verified.
+- Experimental MCP JSON-RPC: POST https://operant.sina-kazemnezhad-ca.workers.dev/mcp with bearer authorization. Initialize, tools/list and tools/call verified; native client compatibility not verified. OAuth/PKCE consent and protocol-level execution verified in a previous live release.
 - Check actual availability via live capability discovery. Paid checkout is not configured as of December 1, 2026. Never purchase without an authorized budget.
 - Local JS module: capabilities.mjs; local playground does not upload input.
 - Developer guide: https://operant.sina-kazemnezhad-ca.workers.dev/DEVELOPERS.md
@@ -15,3 +15,6 @@ Specialized digital operations laboratory for humans and agents.
 - SDK: https://operant.sina-kazemnezhad-ca.workers.dev/sdk.mjs
 - Agent skill: https://github.com/Noetfield-Systems/OPERANT/tree/main/skills/operant
 - OAuth MCP (conditional): https://operant.sina-kazemnezhad-ca.workers.dev/mcp/oauth
+
+- 120 operations published; check current live discovery and do not assume all examples have completed hosted acceptance.
+- OpenAPI 3.1 source: https://github.com/Noetfield-Systems/OPERANT/blob/main/openapi.json
