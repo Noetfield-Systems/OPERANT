@@ -1,0 +1,35 @@
+{
+  "name": "@noetfield/operant",
+  "version": "0.4.0",
+  "description": "OPERANT deterministic operations and hosted capability client",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./sdk.mjs",
+    "./capabilities": "./capabilities.mjs"
+  },
+  "bin": {
+    "operant": "./cli.mjs"
+  },
+  "files": [
+    "sdk.mjs",
+    "cli.mjs",
+    "capabilities.mjs",
+    "capabilities.json",
+    "DEVELOPERS.md",
+    "llms.txt",
+    "skills/operant/SKILL.md",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test capabilities.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Noetfield-Systems/OPERANT.git"
+  },
+  "license": "UNLICENSED"
+}
