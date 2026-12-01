@@ -1,13 +1,11 @@
 # OPERANT
 **Specialized capabilities for humans and AI agents.**
-A digital operations laboratory for web, software, data, documents, commerce, intelligence and verification. Human-owned. Agent-operated. Machine-powered.
 
-This repository contains the public product interface and integration documentation. This is an early implementation, not a claim of a live hosted service. Only capabilities actually available in a configured runtime are marked executable. No private strategy, customer data or credentials belong here.
+Early live preview: https://operant.sina-kazemnezhad-ca.workers.dev
 
-## Product
-Discover a capability, try a real operation, connect an agent, and reuse the result. Planned access: limited free use, paid capacity, API, MCP and SDK. Availability and billing must be verified before advertising.
+OPERANT is a digital operations laboratory. The local playground and hosted API currently expose 12 deterministic operations. Hosted free trial registration, API bearer authentication, quota, and experimental MCP JSON-RPC execution were verified on December 1, 2026. Paid checkout is not configured. Native AI-client interoperability and OAuth are not yet verified.
 
-## Development
-Static frontend: serve the repository root using a local HTTP server (e.g. python -m http.server 8080). The initial playground runs deterministic local operations without uploading input. Hosted execution and account/billing integrations are separate and not yet live.
+Start in the browser playground or POST /v1/trial to request a temporary API key. See [DEVELOPERS.md](DEVELOPERS.md) and [capabilities.json](capabilities.json). The live capability endpoint is https://operant.sina-kazemnezhad-ca.workers.dev/v1/capabilities.
 
-All rights reserved unless a specific component declares otherwise. Third-party components retain their respective licenses.
+## Local development
+Serve the repository root using python -m http.server 8080; use Node.js 22+ and run node --test capabilities.test.mjs. Local operations do not transmit input. Keep API keys private. No private strategy, credentials or customer data belong here. All rights reserved unless a specific component declares otherwise.
