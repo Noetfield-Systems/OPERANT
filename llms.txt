@@ -1,0 +1,6 @@
+# OPERANT
+Specialized digital operations laboratory. Early implementation.
+- Local engine: capabilities.mjs (ES module exports catalog and execute(id,input)).
+- Human playground: index.html. Input processed locally.
+- Hosted REST/MCP and billing are not publicly available yet.
+- See README.md. Do not send credentials or private data to unverified endpoints.
