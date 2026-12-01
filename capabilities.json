@@ -1,0 +1,193 @@
+{
+  "name": "OPERANT",
+  "version": "0.1.0",
+  "description": "Specialized digital operations for humans and agents",
+  "status": "local-preview",
+  "hostedApiAvailable": false,
+  "remoteMcpAvailable": false,
+  "paymentsAvailable": false,
+  "execution": {
+    "type": "local-javascript",
+    "module": "./capabilities.mjs",
+    "function": "execute",
+    "inputMaxJsonCharacters": 65536
+  },
+  "capabilities": [
+    {
+      "id": "json-format",
+      "name": "JSON Formatter",
+      "department": "Data",
+      "description": "Format and validate JSON syntax.",
+      "example": {
+        "text": "{\"project\":\"OPERANT\",\"ready\":true}"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "json-diff",
+      "name": "JSON Comparison",
+      "department": "Data",
+      "description": "Compare structured objects.",
+      "example": {
+        "before": {
+          "price": 10
+        },
+        "after": {
+          "price": 12
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "csv-clean",
+      "name": "CSV Cleaner",
+      "department": "Data",
+      "description": "Trim fields and remove exact duplicate or empty rows.",
+      "example": {
+        "text": "name,city\n Ana , Vancouver\nAna,Vancouver"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-profile",
+      "name": "Dataset Profiler",
+      "department": "Data",
+      "description": "Inspect missing values, types and duplicates.",
+      "example": {
+        "records": [
+          {
+            "name": "Ana",
+            "score": 5
+          },
+          {
+            "name": "Lee",
+            "score": null
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "deduplicate",
+      "name": "Record Deduplicator",
+      "department": "Data",
+      "description": "Remove exact duplicate JSON records.",
+      "example": {
+        "records": [
+          {
+            "id": 1
+          },
+          {
+            "id": 1
+          },
+          {
+            "id": 2
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "email-format",
+      "name": "Email Format Check",
+      "department": "Business",
+      "description": "Check basic email syntax, not deliverability.",
+      "example": {
+        "email": "hello@example.com"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "phone-normalize",
+      "name": "Phone Normalizer",
+      "department": "Business",
+      "description": "Normalize international phone number shape.",
+      "example": {
+        "phone": "+1 (604) 555-0100"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "invoice-check",
+      "name": "Invoice Arithmetic",
+      "department": "Business",
+      "description": "Check totals using integer minor currency units.",
+      "example": {
+        "lines": [
+          {
+            "quantity": 2,
+            "unitMinor": 1500
+          }
+        ],
+        "taxMinor": 300,
+        "totalMinor": 3300
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-compare",
+      "name": "Text Comparison",
+      "department": "Documents",
+      "description": "Compare line membership between two texts.",
+      "example": {
+        "before": "Draft\nOld",
+        "after": "Draft\nNew"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "url-inspect",
+      "name": "URL Inspector",
+      "department": "Web",
+      "description": "Inspect HTTP(S) URL structure without network access.",
+      "example": {
+        "url": "https://example.com/docs?q=agent"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tool-schema-check",
+      "name": "Tool Schema Check",
+      "department": "Agents",
+      "description": "Check basic tool input schema structure.",
+      "example": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ]
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sha256",
+      "name": "SHA-256 Fingerprint",
+      "department": "Evidence",
+      "description": "Compute a UTF-8 text fingerprint.",
+      "example": {
+        "text": "OPERANT"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    }
+  ],
+  "docs": "./DEVELOPERS.md",
+  "privacy": "Local playground does not transmit input to a server."
+}
