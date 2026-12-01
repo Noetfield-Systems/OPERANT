@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.noetfield-systems/operant",
+  "title": "OPERANT",
+  "description": "120 digital operations for data, documents, web, engineering, commerce and agent workflows.",
+  "repository": {
+    "url": "https://github.com/Noetfield-Systems/OPERANT",
+    "source": "github"
+  },
+  "version": "0.4.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://operant.sina-kazemnezhad-ca.workers.dev/mcp/oauth"
+    }
+  ]
+}
