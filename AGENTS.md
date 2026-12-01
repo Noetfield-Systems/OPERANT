@@ -1,0 +1,2 @@
+# Public OPERANT interface
+Use only public product information. Keep confidential economics, market plans, backend credentials and customer data out of this repository. Preserve local execution semantics, keyboard accessibility, reduced motion and accurate service availability. Run node --test capabilities.test.mjs before shipping. Never claim hosted access, payment or client compatibility until verified.
