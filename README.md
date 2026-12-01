@@ -3,7 +3,7 @@
 
 Early live preview: https://operant.sina-kazemnezhad-ca.workers.dev
 
-OPERANT is a digital operations laboratory. The local playground and hosted API currently expose 50 deterministic operations. Hosted free trial registration, API bearer authentication, quota, and experimental MCP JSON-RPC execution were verified on December 1, 2026. Paid checkout is not configured. Native AI-client interoperability and OAuth are not yet verified.
+OPERANT is a digital operations laboratory. The local playground and hosted API publish a catalog of 120 executable deterministic operations. The previous 50-operation release passed all hosted examples; complete 120-operation live acceptance is still being reconciled. Hosted free trial registration, API bearer authentication, quota, and experimental MCP JSON-RPC execution were verified on December 1, 2026. Paid checkout is not configured. OAuth 2.1/PKCE consent and MCP execution were verified by a protocol client; native AI-client interoperability has not been established.
 
 Start in the browser playground or POST /v1/trial to request a temporary API key. See [DEVELOPERS.md](DEVELOPERS.md) and [capabilities.json](capabilities.json). The live capability endpoint is https://operant.sina-kazemnezhad-ca.workers.dev/v1/capabilities.
 
@@ -12,3 +12,6 @@ Serve the repository root using python -m http.server 8080; use Node.js 22+ and 
 
 ## v0.2 live release
 All 50 hosted examples and desktop/mobile browser acceptance passed on December 1, 2026. The source includes a public SDK, CLI and agent skill. Hosted extension flags from live discovery determine whether optional features are configured. No external registry listing or paid settlement is claimed.
+
+## API contract
+[OpenAPI 3.1](openapi.json) describes the REST interface. See live discovery for extension flags. Private JSON files, queued jobs and scheduled monitors have passed a live integration test. GitHub source distribution is available; no npm registry publication is claimed.
