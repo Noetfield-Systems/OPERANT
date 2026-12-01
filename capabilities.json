@@ -1,6 +1,6 @@
 {
   "name": "OPERANT",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "description": "Specialized digital operations for humans and agents",
   "status": "release-candidate",
   "hostedApiAvailable": true,
@@ -753,6 +753,1228 @@
       },
       "execution": "local",
       "version": "1.0.0"
+    },
+    {
+      "id": "dataset-null-fill",
+      "name": "Missing Value Imputation",
+      "department": "Data",
+      "description": "Fill missing or null fields with explicit defaults.",
+      "example": {
+        "records": [
+          {
+            "a": null
+          },
+          {}
+        ],
+        "defaults": {
+          "a": 0
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-rename",
+      "name": "Column Rename",
+      "department": "Data",
+      "description": "Rename explicit fields and reject collisions.",
+      "example": {
+        "records": [
+          {
+            "first_name": "Ana"
+          }
+        ],
+        "mapping": {
+          "first_name": "name"
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-required",
+      "name": "Required Field Audit",
+      "department": "Data",
+      "description": "Find missing, empty or null fields per record.",
+      "example": {
+        "records": [
+          {
+            "id": 1
+          },
+          {}
+        ],
+        "required": [
+          "id"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-range",
+      "name": "Numeric Range Audit",
+      "department": "Data",
+      "description": "Find values outside a specified range.",
+      "example": {
+        "records": [
+          {
+            "v": 2
+          },
+          {
+            "v": 15
+          }
+        ],
+        "field": "v",
+        "min": 0,
+        "max": 10
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-enum",
+      "name": "Allowed Value Audit",
+      "department": "Data",
+      "description": "Check a field against an explicit allowed value set.",
+      "example": {
+        "records": [
+          {
+            "state": "new"
+          },
+          {
+            "state": "bad"
+          }
+        ],
+        "field": "state",
+        "allowed": [
+          "new",
+          "done"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-delta",
+      "name": "Keyed Dataset Change Report",
+      "department": "Data",
+      "description": "Identify added, removed and modified records by unique key.",
+      "example": {
+        "before": [
+          {
+            "id": 1,
+            "v": "a"
+          }
+        ],
+        "after": [
+          {
+            "id": 1,
+            "v": "b"
+          },
+          {
+            "id": 2
+          }
+        ],
+        "key": "id"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-frequency",
+      "name": "Field Frequency",
+      "department": "Data",
+      "description": "Calculate value counts and shares.",
+      "example": {
+        "records": [
+          {
+            "v": "a"
+          },
+          {
+            "v": "b"
+          },
+          {
+            "v": "a"
+          }
+        ],
+        "field": "v"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "json-pointer",
+      "name": "JSON Pointer Lookup",
+      "department": "Data",
+      "description": "Read a value by JSON Pointer; no mutation.",
+      "example": {
+        "value": {
+          "a": [
+            1,
+            2
+          ]
+        },
+        "pointer": "/a/1"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "json-type-audit",
+      "name": "Record Type Contract",
+      "department": "Data",
+      "description": "Check fields against an explicit type contract.",
+      "example": {
+        "records": [
+          {
+            "id": 1
+          }
+        ],
+        "types": {
+          "id": "number"
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "csv-safe-export",
+      "name": "Formula-safe CSV Export",
+      "department": "Data",
+      "description": "Prefix formula-like cells for safer spreadsheet opening.",
+      "example": {
+        "text": "name,value\nA,=1+1"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-find",
+      "name": "Literal Search Report",
+      "department": "Documents",
+      "description": "Report exact occurrence positions and line numbers.",
+      "example": {
+        "text": "Alpha\nAlpha",
+        "term": "Alpha"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-replace",
+      "name": "Literal Replacement",
+      "department": "Documents",
+      "description": "Replace exact occurrences with supplied text.",
+      "example": {
+        "text": "old old",
+        "find": "old",
+        "replace": "new"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-chunk",
+      "name": "Text Chunker",
+      "department": "Documents",
+      "description": "Split text into character windows with overlap.",
+      "example": {
+        "text": "abcdefghij",
+        "size": 4,
+        "overlap": 1
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-section-diff",
+      "name": "Ordered Text Change Window",
+      "department": "Documents",
+      "description": "Return changed middle segments after common prefix/suffix.",
+      "example": {
+        "before": "start old end",
+        "after": "start new end"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-word-frequency",
+      "name": "Word Frequency",
+      "department": "Documents",
+      "description": "Count Unicode word tokens and optionally fold case.",
+      "example": {
+        "text": "One one two"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-lines-number",
+      "name": "Line Number Index",
+      "department": "Documents",
+      "description": "Index original lines for evidence references.",
+      "example": {
+        "text": "alpha\nbeta"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-literal-check",
+      "name": "Required Phrase Check",
+      "department": "Documents",
+      "description": "Check required and forbidden literal phrases.",
+      "example": {
+        "text": "Delivery complete",
+        "required": [
+          "Delivery"
+        ],
+        "forbidden": [
+          "failed"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "markdown-table-export",
+      "name": "Records to Markdown Table",
+      "department": "Documents",
+      "description": "Render scalar records into a Markdown table.",
+      "example": {
+        "records": [
+          {
+            "name": "A|B",
+            "amount": 2
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "document-checklist",
+      "name": "Document Section Checklist",
+      "department": "Documents",
+      "description": "Check exact Markdown heading names.",
+      "example": {
+        "text": "# Intro\n## Scope",
+        "required": [
+          "Intro",
+          "Scope"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "document-evidence-index",
+      "name": "Document Evidence Index",
+      "department": "Documents",
+      "description": "Map supplied literal quotes to matching lines.",
+      "example": {
+        "text": "Scope\nDelivery complete",
+        "quotes": [
+          "Delivery complete"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "url-origin-compare",
+      "name": "Origin Comparison",
+      "department": "Web",
+      "description": "Compare HTTP(S) URL origins.",
+      "example": {
+        "a": "https://example.com/a",
+        "b": "https://example.com/b"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "url-route-inventory",
+      "name": "URL Route Inventory",
+      "department": "Web",
+      "description": "Group supplied URLs by origin and first path segment.",
+      "example": {
+        "urls": [
+          "https://example.com/api/a",
+          "https://example.com/api/b"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "url-query-build",
+      "name": "Query String Builder",
+      "department": "Web",
+      "description": "Append explicit key/value pairs to a URL.",
+      "example": {
+        "base": "https://example.com/search",
+        "pairs": [
+          [
+            "q",
+            "hello"
+          ]
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "redirect-chain-audit",
+      "name": "Redirect Receipt Audit",
+      "department": "Web",
+      "description": "Find loops and HTTPS downgrades in supplied chain.",
+      "example": {
+        "chain": [
+          "https://example.com/a",
+          "http://example.com/b"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "http-status-audit",
+      "name": "HTTP Status Inventory",
+      "department": "Web",
+      "description": "Classify supplied URL/status observations.",
+      "example": {
+        "responses": [
+          {
+            "url": "https://example.com",
+            "status": 200
+          },
+          {
+            "url": "https://example.com/a",
+            "status": 404
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sitemap-url-audit",
+      "name": "Sitemap URL Set Audit",
+      "department": "Web",
+      "description": "Check duplicates and cross-origin URLs in supplied inventory.",
+      "example": {
+        "origin": "https://example.com",
+        "urls": [
+          "https://example.com/a",
+          "https://other.com/b"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "canonical-url-audit",
+      "name": "Canonical Mapping Audit",
+      "department": "Web",
+      "description": "Flag missing and cross-origin supplied canonical URLs.",
+      "example": {
+        "pages": [
+          {
+            "url": "https://example.com/a",
+            "canonical": "https://example.com/a"
+          },
+          {
+            "url": "https://example.com/b"
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "link-status-join",
+      "name": "Broken Link Evidence Join",
+      "department": "Web",
+      "description": "Join links with supplied status observations.",
+      "example": {
+        "links": [
+          "https://example.com/a"
+        ],
+        "observations": [
+          {
+            "url": "https://example.com/a",
+            "status": 404
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "web-evidence-diff",
+      "name": "Web Observation Difference",
+      "department": "Web",
+      "description": "Compare supplied metadata and fingerprints.",
+      "example": {
+        "before": {
+          "title": "Old"
+        },
+        "after": {
+          "title": "New"
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "cookie-attribute-audit",
+      "name": "Cookie Attribute Inventory",
+      "department": "Web",
+      "description": "Inspect supplied cookie attributes without returning values.",
+      "example": {
+        "cookies": [
+          "session=example; Secure; HttpOnly; SameSite=Lax"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "package-script-inventory",
+      "name": "Package Script Inventory",
+      "department": "Engineering",
+      "description": "List package scripts without executing them.",
+      "example": {
+        "package": {
+          "scripts": {
+            "test": "node --test"
+          }
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "package-version-audit",
+      "name": "Dependency Pin Audit",
+      "department": "Engineering",
+      "description": "Classify exact semver pins versus other specifications.",
+      "example": {
+        "dependencies": {
+          "a": "1.2.3",
+          "b": "^2.0.0"
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "package-license-inventory",
+      "name": "Declared License Inventory",
+      "department": "Engineering",
+      "description": "Inventory supplied license declarations and missing entries.",
+      "example": {
+        "packages": [
+          {
+            "name": "a",
+            "license": "MIT"
+          },
+          {
+            "name": "b"
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "api-contract-diff",
+      "name": "API Operation Change Report",
+      "department": "Engineering",
+      "description": "Compare method/path inventories across parsed OpenAPI documents.",
+      "example": {
+        "before": {
+          "paths": {
+            "/a": {
+              "get": {}
+            }
+          }
+        },
+        "after": {
+          "paths": {
+            "/b": {
+              "post": {}
+            }
+          }
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "api-status-contract",
+      "name": "Endpoint Status Matrix",
+      "department": "Engineering",
+      "description": "Check observed versus expected endpoint status.",
+      "example": {
+        "checks": [
+          {
+            "path": "/health",
+            "expected": 200,
+            "actual": 200
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "release-checklist",
+      "name": "Release Checklist Evaluation",
+      "department": "Engineering",
+      "description": "Evaluate supplied required checks and evidence references.",
+      "example": {
+        "required": [
+          "build",
+          "test"
+        ],
+        "checks": [
+          {
+            "name": "build",
+            "passed": true,
+            "evidence": "run/1"
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "semver-compare",
+      "name": "Stable Version Comparison",
+      "department": "Engineering",
+      "description": "Compare major.minor.patch versions.",
+      "example": {
+        "a": "1.9.0",
+        "b": "2.0.0"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "config-diff",
+      "name": "Configuration Field Difference",
+      "department": "Engineering",
+      "description": "Compare config keys and omit changed values.",
+      "example": {
+        "before": {
+          "KEY": "old"
+        },
+        "after": {
+          "KEY": "new",
+          "PORT": 3000
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "database-field-diff",
+      "name": "Database Schema Field Difference",
+      "department": "Engineering",
+      "description": "Compare supplied table/column inventories.",
+      "example": {
+        "before": {
+          "users": [
+            "id"
+          ]
+        },
+        "after": {
+          "users": [
+            "id",
+            "name"
+          ]
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "latency-budget",
+      "name": "Latency Budget Report",
+      "department": "Engineering",
+      "description": "Calculate nearest-rank p95 and compare with budget.",
+      "example": {
+        "ms": [
+          20,
+          40,
+          60,
+          100
+        ],
+        "budgetMs": 80
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "invoice-line-total",
+      "name": "Invoice Line Rollup",
+      "department": "Business",
+      "description": "Calculate line totals in integer minor currency units.",
+      "example": {
+        "lines": [
+          {
+            "quantity": 2,
+            "unitMinor": 1500
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "invoice-discount",
+      "name": "Invoice Discount Allocation",
+      "department": "Business",
+      "description": "Apply basis-point discount with integer half-up rounding.",
+      "example": {
+        "subtotalMinor": 10000,
+        "discountBps": 1500
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "invoice-aging",
+      "name": "Accounts Receivable Aging",
+      "department": "Business",
+      "description": "Bucket unpaid balances by explicit UTC as-of date.",
+      "example": {
+        "asOf": "2026-12-01",
+        "invoices": [
+          {
+            "due": "2026-11-01",
+            "balanceMinor": 1000
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "payment-duplicate-audit",
+      "name": "Duplicate Payment Reference Audit",
+      "department": "Business",
+      "description": "Identify duplicate or missing supplied payment IDs.",
+      "example": {
+        "payments": [
+          {
+            "id": "p1"
+          },
+          {
+            "id": "p1"
+          },
+          {}
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "currency-code-check",
+      "name": "Currency Code Shape Check",
+      "department": "Business",
+      "description": "Check uppercase three-letter format, not registry membership.",
+      "example": {
+        "currency": "USD"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "business-domain-match",
+      "name": "Email Domain Alignment",
+      "department": "Business",
+      "description": "Compare email domain with supplied business hostname.",
+      "example": {
+        "email": "ana@example.com",
+        "domain": "example.com"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "crm-field-map",
+      "name": "CRM Field Mapping",
+      "department": "Business",
+      "description": "Map record fields to a target schema without writes.",
+      "example": {
+        "records": [
+          {
+            "company": "Acme"
+          }
+        ],
+        "mapping": {
+          "company": "accountName"
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "crm-contact-quality",
+      "name": "Contact Record Quality",
+      "department": "Business",
+      "description": "Check supplied contacts for company and basic email shape.",
+      "example": {
+        "records": [
+          {
+            "company": "Acme",
+            "email": "a@example.com"
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "offer-unit-economics",
+      "name": "Offer Contribution Calculator",
+      "department": "Business",
+      "description": "Calculate contribution after supplied variable costs.",
+      "example": {
+        "revenueMinor": 500,
+        "costsMinor": [
+          100,
+          30
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "payment-balance-audit",
+      "name": "Payment Allocation Balance",
+      "department": "Business",
+      "description": "Roll up supplied paid and outstanding invoice balances.",
+      "example": {
+        "invoices": [
+          {
+            "amountMinor": 1000,
+            "paidMinor": 500
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "sku-normalize",
+      "name": "SKU Normalization",
+      "department": "Commerce",
+      "description": "Normalize SKU strings and flag collisions.",
+      "example": {
+        "skus": [
+          " abc ",
+          "ABC",
+          "xyz"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "catalog-delta",
+      "name": "Product Catalog Delta",
+      "department": "Commerce",
+      "description": "Compare product snapshots by unique SKU.",
+      "example": {
+        "before": [
+          {
+            "sku": "a",
+            "priceMinor": 100
+          }
+        ],
+        "after": [
+          {
+            "sku": "a",
+            "priceMinor": 120
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "price-margin",
+      "name": "Gross Margin Calculator",
+      "department": "Commerce",
+      "description": "Calculate margin from integer price and cost.",
+      "example": {
+        "priceMinor": 2000,
+        "costMinor": 1200
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "inventory-threshold",
+      "name": "Inventory Reorder Report",
+      "department": "Commerce",
+      "description": "Flag supplied inventory below its minimum.",
+      "example": {
+        "items": [
+          {
+            "sku": "A",
+            "quantity": 2,
+            "minimum": 5
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "conversion-funnel",
+      "name": "Funnel Conversion Report",
+      "department": "Commerce",
+      "description": "Compute stage drop-off from ordered observed counts.",
+      "example": {
+        "stages": [
+          {
+            "name": "visit",
+            "count": 100
+          },
+          {
+            "name": "checkout",
+            "count": 20
+          },
+          {
+            "name": "paid",
+            "count": 5
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "cart-arithmetic",
+      "name": "Cart Arithmetic Check",
+      "department": "Commerce",
+      "description": "Verify supplied cart subtotal, shipping and discount.",
+      "example": {
+        "items": [
+          {
+            "quantity": 2,
+            "unitMinor": 1000
+          }
+        ],
+        "shippingMinor": 100,
+        "discountMinor": 50,
+        "totalMinor": 2050
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "evidence-required-fields",
+      "name": "Evidence Record Audit",
+      "department": "Evidence",
+      "description": "Check source URL, timestamp and claim shape.",
+      "example": {
+        "records": [
+          {
+            "source": "https://example.com",
+            "observedAt": "2026-12-01T00:00:00Z",
+            "claim": "Example"
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "evidence-freshness",
+      "name": "Evidence Freshness Report",
+      "department": "Evidence",
+      "description": "Evaluate age against a supplied as-of date.",
+      "example": {
+        "asOf": "2026-12-01T00:00:00Z",
+        "maxDays": 30,
+        "records": [
+          {
+            "id": "a",
+            "observedAt": "2026-11-01T00:00:00Z"
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "evidence-source-diversity",
+      "name": "Evidence Source Diversity",
+      "department": "Evidence",
+      "description": "Count supplied source hostnames without assuming independence.",
+      "example": {
+        "urls": [
+          "https://a.example/a",
+          "https://b.example"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "evidence-claim-map",
+      "name": "Claim-to-Evidence Coverage",
+      "department": "Evidence",
+      "description": "Check whether claims reference existing evidence IDs.",
+      "example": {
+        "claims": [
+          {
+            "id": "c",
+            "evidenceIds": [
+              "e"
+            ]
+          }
+        ],
+        "evidence": [
+          {
+            "id": "e"
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "agent-tool-inventory",
+      "name": "Agent Tool Inventory",
+      "department": "Agents",
+      "description": "Inventory unique tool names and schema presence.",
+      "example": {
+        "tools": [
+          {
+            "name": "find",
+            "inputSchema": {
+              "type": "object"
+            }
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "agent-output-required",
+      "name": "Agent Output Contract",
+      "department": "Agents",
+      "description": "Check required top-level output field types.",
+      "example": {
+        "output": {
+          "ok": true,
+          "value": 5
+        },
+        "types": {
+          "ok": "boolean",
+          "value": "number"
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "agent-receipt-check",
+      "name": "Agent Receipt Contract",
+      "department": "Agents",
+      "description": "Check receipt shape and completion timestamp.",
+      "example": {
+        "receipt": {
+          "operationId": "op1",
+          "capability": "json-format",
+          "completedAt": "2026-12-01T00:00:00Z",
+          "result": {
+            "ok": true
+          }
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "agent-budget-check",
+      "name": "Agent Budget Preflight",
+      "department": "Agents",
+      "description": "Compare proposed integer costs with supplied remaining budget.",
+      "example": {
+        "remainingMinor": 100,
+        "proposedMinor": [
+          20,
+          30
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "agent-benchmark-score",
+      "name": "Agent Benchmark Score",
+      "department": "Agents",
+      "description": "Calculate weighted success score from supplied tests.",
+      "example": {
+        "tests": [
+          {
+            "pass": true,
+            "weight": 2
+          },
+          {
+            "pass": false,
+            "weight": 1
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "agent-retry-report",
+      "name": "Agent Retry Efficiency",
+      "department": "Agents",
+      "description": "Summarize supplied attempt outcomes and duration.",
+      "example": {
+        "attempts": [
+          {
+            "ok": false,
+            "ms": 12
+          },
+          {
+            "ok": true,
+            "ms": 20
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "agent-tool-schema-diff",
+      "name": "Agent Tool Schema Change",
+      "department": "Agents",
+      "description": "Compare supplied tool names and input schemas.",
+      "example": {
+        "before": [
+          {
+            "name": "a",
+            "inputSchema": {
+              "type": "object"
+            }
+          }
+        ],
+        "after": [
+          {
+            "name": "a",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "data-quality-pack",
+      "name": "Data Quality Assessment",
+      "department": "Data",
+      "description": "Combine profile, key uniqueness, required fields and types.",
+      "example": {
+        "records": [
+          {
+            "id": 1,
+            "name": "A"
+          },
+          {
+            "id": 1,
+            "name": null
+          }
+        ],
+        "key": "id",
+        "required": [
+          "name"
+        ],
+        "types": {
+          "id": "number"
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "release-evidence-pack",
+      "name": "Release Evidence Assessment",
+      "department": "Evidence",
+      "description": "Combine release checklist, endpoint status and assertions.",
+      "example": {
+        "required": [
+          "build"
+        ],
+        "checks": [
+          {
+            "name": "build",
+            "passed": true,
+            "evidence": "run/1"
+          }
+        ],
+        "endpoints": [
+          {
+            "path": "/health",
+            "expected": 200,
+            "actual": 200
+          }
+        ],
+        "assertions": [
+          {
+            "name": "version",
+            "expected": "1",
+            "actual": "1"
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "commerce-quality-pack",
+      "name": "Commerce Data Assessment",
+      "department": "Commerce",
+      "description": "Combine feed quality, SKU normalization and inventory threshold reports.",
+      "example": {
+        "products": [
+          {
+            "sku": "A",
+            "title": "Product",
+            "priceMinor": 1000
+          }
+        ],
+        "inventory": [
+          {
+            "sku": "A",
+            "quantity": 2,
+            "minimum": 5
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
     }
   ],
   "docs": "./DEVELOPERS.md",
@@ -770,5 +1992,5 @@
     "authentication": "bearer trial key",
     "verifyAvailabilityAt": "https://operant.sina-kazemnezhad-ca.workers.dev/v1/capabilities"
   },
-  "note": "50 source operations; inspect live discovery for deployed availability."
+  "note": "120 executable source operations; inspect live discovery for deployed availability. Distinct from the 120 initial market candidates."
 }
