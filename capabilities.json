@@ -1,8 +1,8 @@
 {
   "name": "OPERANT",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Specialized digital operations for humans and agents",
-  "status": "early-live-preview",
+  "status": "release-candidate",
   "hostedApiAvailable": true,
   "remoteMcpAvailable": true,
   "paymentsAvailable": false,
@@ -186,6 +186,573 @@
       },
       "execution": "local",
       "version": "1.0.0"
+    },
+    {
+      "id": "csv-to-json",
+      "name": "CSV to JSON",
+      "department": "Data",
+      "description": "Convert rectangular CSV to object records.",
+      "example": {
+        "text": "name,score\nAna,5"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "json-to-csv",
+      "name": "JSON to CSV",
+      "department": "Data",
+      "description": "Export scalar object records as CSV.",
+      "example": {
+        "records": [
+          {
+            "name": "Ana",
+            "score": 5
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-filter",
+      "name": "Record Filter",
+      "department": "Data",
+      "description": "Select records by exact field value.",
+      "example": {
+        "records": [
+          {
+            "city": "NY"
+          },
+          {
+            "city": "LA"
+          }
+        ],
+        "field": "city",
+        "value": "NY"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-project",
+      "name": "Column Projection",
+      "department": "Data",
+      "description": "Keep specified columns in records.",
+      "example": {
+        "records": [
+          {
+            "a": 1,
+            "b": 2
+          }
+        ],
+        "fields": [
+          "a"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-sort",
+      "name": "Numeric Record Sort",
+      "department": "Data",
+      "description": "Sort records by a finite numeric field.",
+      "example": {
+        "records": [
+          {
+            "v": 3
+          },
+          {
+            "v": 1
+          }
+        ],
+        "field": "v"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-group",
+      "name": "Group Counts",
+      "department": "Data",
+      "description": "Count records grouped by a field.",
+      "example": {
+        "records": [
+          {
+            "type": "a"
+          },
+          {
+            "type": "a"
+          },
+          {
+            "type": "b"
+          }
+        ],
+        "field": "type"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-join",
+      "name": "Record Inner Join",
+      "department": "Data",
+      "description": "Join two record sets by exact key; capped output.",
+      "example": {
+        "left": [
+          {
+            "id": 1,
+            "a": "A"
+          }
+        ],
+        "right": [
+          {
+            "id": 1,
+            "b": "B"
+          }
+        ],
+        "key": "id"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dataset-keys",
+      "name": "Key Uniqueness",
+      "department": "Data",
+      "description": "Find duplicate or missing primary keys.",
+      "example": {
+        "records": [
+          {
+            "id": 1
+          },
+          {
+            "id": 1
+          },
+          {}
+        ],
+        "key": "id"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "numeric-summary",
+      "name": "Numeric Summary",
+      "department": "Data",
+      "description": "Compute count, min, max, mean and median.",
+      "example": {
+        "values": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "csv-width",
+      "name": "CSV Structure Check",
+      "department": "Data",
+      "description": "Identify inconsistent CSV row widths.",
+      "example": {
+        "text": "a,b\n1,2\n3"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "json-minify",
+      "name": "JSON Minifier",
+      "department": "Data",
+      "description": "Parse and compact JSON.",
+      "example": {
+        "text": "{ \"a\": 1 }"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "json-flatten",
+      "name": "JSON Field Map",
+      "department": "Data",
+      "description": "Map nested JSON values to JSON Pointer paths.",
+      "example": {
+        "value": {
+          "a": {
+            "b": 1
+          },
+          "c": [
+            2,
+            3
+          ]
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-stats",
+      "name": "Text Statistics",
+      "department": "Documents",
+      "description": "Count characters, words, lines and UTF-8 bytes.",
+      "example": {
+        "text": "One two\nthree"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-normalize",
+      "name": "Text Normalizer",
+      "department": "Documents",
+      "description": "Normalize Unicode NFC, newlines and trailing whitespace.",
+      "example": {
+        "text": "A  \r\nB"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-redact",
+      "name": "Literal Redaction",
+      "department": "Documents",
+      "description": "Replace supplied exact sensitive strings, not automatic PII detection.",
+      "example": {
+        "text": "Ticket ABC-123",
+        "terms": [
+          "ABC-123"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "text-lines",
+      "name": "Line Deduplicator",
+      "department": "Documents",
+      "description": "Remove identical lines while preserving first occurrence.",
+      "example": {
+        "text": "a\nb\na"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "markdown-links",
+      "name": "Markdown Link Inventory",
+      "department": "Documents",
+      "description": "Extract simple inline Markdown links (not full Markdown parser).",
+      "example": {
+        "text": "[Docs](https://example.com/docs)"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "markdown-headings",
+      "name": "Markdown Outline",
+      "department": "Documents",
+      "description": "List ATX headings outside simple fenced code blocks.",
+      "example": {
+        "text": "# Intro\n## Details"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "slugify",
+      "name": "URL Slug Generator",
+      "department": "Web",
+      "description": "Generate an ASCII URL slug from text.",
+      "example": {
+        "text": "New Product 2026"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "url-query",
+      "name": "URL Query Extractor",
+      "department": "Web",
+      "description": "Decode URL query parameters, preserving duplicates.",
+      "example": {
+        "url": "https://example.com/?a=1&a=2"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "url-canonical",
+      "name": "URL Tracking Cleanup",
+      "department": "Web",
+      "description": "Remove known tracking parameters and URL fragments.",
+      "example": {
+        "url": "https://example.com/?utm_source=x&item=2#top"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "link-dedup",
+      "name": "Link Set Normalizer",
+      "department": "Web",
+      "description": "Resolve HTTP(S) links against a supplied base and deduplicate.",
+      "example": {
+        "base": "https://example.com",
+        "links": [
+          "/a",
+          "https://example.com/a"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "http-header-check",
+      "name": "HTTP Header Assessment",
+      "department": "Web",
+      "description": "Assess supplied response headers, not live scans.",
+      "example": {
+        "headers": {
+          "content-type": "text/html",
+          "strict-transport-security": "max-age=31536000"
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "robots-rules",
+      "name": "Robots Rule Inventory",
+      "department": "Web",
+      "description": "Parse groups of supplied robots.txt directives, not access authorization.",
+      "example": {
+        "text": "User-agent: *\nDisallow: /private\nSitemap: https://example.com/sitemap.xml"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "seo-meta-check",
+      "name": "SEO Metadata Assessment",
+      "department": "Web",
+      "description": "Check supplied title and description presence and lengths.",
+      "example": {
+        "title": "OPERANT | Digital Operations",
+        "description": "Tools for agents and humans."
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "package-inventory",
+      "name": "Dependency Inventory",
+      "department": "Engineering",
+      "description": "Inventory dependencies in supplied package.json.",
+      "example": {
+        "package": {
+          "dependencies": {
+            "react": "^19.0.0"
+          },
+          "devDependencies": {
+            "vite": "^6.0.0"
+          }
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "dependency-diff",
+      "name": "Dependency Change Report",
+      "department": "Engineering",
+      "description": "Compare declared dependency versions across releases.",
+      "example": {
+        "before": {
+          "react": "18"
+        },
+        "after": {
+          "react": "19",
+          "vite": "6"
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "env-inventory",
+      "name": "Environment Key Inventory",
+      "department": "Engineering",
+      "description": "List dotenv keys without returning values.",
+      "example": {
+        "text": "API_KEY=example\nPORT=3000"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "env-required",
+      "name": "Environment Contract Check",
+      "department": "Engineering",
+      "description": "Compare required variable names with supplied available names.",
+      "example": {
+        "required": [
+          "DB_URL",
+          "API_KEY"
+        ],
+        "available": [
+          "DB_URL"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "openapi-inventory",
+      "name": "OpenAPI Operation Inventory",
+      "department": "Engineering",
+      "description": "List operations from a supplied parsed OpenAPI document.",
+      "example": {
+        "document": {
+          "openapi": "3.1.0",
+          "paths": {
+            "/health": {
+              "get": {
+                "operationId": "health"
+              }
+            }
+          }
+        }
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "api-response-check",
+      "name": "API Response Contract",
+      "department": "Engineering",
+      "description": "Compare supplied HTTP status and required response keys.",
+      "example": {
+        "status": 200,
+        "expectedStatus": 200,
+        "body": {
+          "ok": true
+        },
+        "required": [
+          "ok"
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "log-summary",
+      "name": "Log Severity Summary",
+      "department": "Engineering",
+      "description": "Count explicit severity tokens in supplied log lines.",
+      "example": {
+        "text": "INFO started\nERROR failed\nWARN retry"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "assertion-suite",
+      "name": "Acceptance Assertion Evaluator",
+      "department": "Evidence",
+      "description": "Evaluate explicit expected versus observed JSON values.",
+      "example": {
+        "checks": [
+          {
+            "name": "status",
+            "expected": 200,
+            "actual": 200
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "fingerprint-compare",
+      "name": "Fingerprint Comparison",
+      "department": "Evidence",
+      "description": "Compare two supplied SHA-256 digests.",
+      "example": {
+        "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "actual": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "price-diff",
+      "name": "Price Change Analysis",
+      "department": "Commerce",
+      "description": "Compute absolute and percentage change between integer minor-unit prices.",
+      "example": {
+        "beforeMinor": 1000,
+        "afterMinor": 1250
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "catalog-check",
+      "name": "Product Feed Quality",
+      "department": "Commerce",
+      "description": "Check required SKU, title and nonnegative minor-unit price; duplicate SKUs.",
+      "example": {
+        "products": [
+          {
+            "sku": "A",
+            "title": "Product",
+            "priceMinor": 1500
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "payment-reconcile",
+      "name": "Payment Record Matching",
+      "department": "Business",
+      "description": "Match supplied invoices and payments by ID and integer amount.",
+      "example": {
+        "invoices": [
+          {
+            "id": "i1",
+            "amountMinor": 1000
+          }
+        ],
+        "payments": [
+          {
+            "invoiceId": "i1",
+            "amountMinor": 1000
+          }
+        ]
+      },
+      "execution": "local",
+      "version": "1.0.0"
+    },
+    {
+      "id": "agent-cost",
+      "name": "Agent Cost Calculator",
+      "department": "Agents",
+      "description": "Estimate input/output token cost from supplied rates.",
+      "example": {
+        "inputTokens": 1000,
+        "outputTokens": 500,
+        "inputPerMillion": 1,
+        "outputPerMillion": 4
+      },
+      "execution": "local",
+      "version": "1.0.0"
     }
   ],
   "docs": "./DEVELOPERS.md",
@@ -202,5 +769,6 @@
     "trialDailyIssuanceCap": 100,
     "authentication": "bearer trial key",
     "verifyAvailabilityAt": "https://operant.sina-kazemnezhad-ca.workers.dev/v1/capabilities"
-  }
+  },
+  "note": "50 source operations; inspect live discovery for deployed availability."
 }
