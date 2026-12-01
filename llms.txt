@@ -1,6 +1,12 @@
 # OPERANT
-Specialized digital operations laboratory. Early implementation.
-- Local engine: capabilities.mjs (ES module exports catalog and execute(id,input)).
-- Human playground: index.html. Input processed locally.
-- Hosted REST/MCP and billing are not publicly available yet.
-- See README.md. Do not send credentials or private data to unverified endpoints.
+Specialized digital operations laboratory for humans and agents.
+- Site: https://operant.sina-kazemnezhad-ca.workers.dev
+- Live capability discovery: https://operant.sina-kazemnezhad-ca.workers.dev/v1/capabilities
+- Free trial: POST https://operant.sina-kazemnezhad-ca.workers.dev/v1/trial (no body; one issuance per edge IP per UTC day, global issuance cap; 25 successful calls until UTC midnight).
+- Execute: POST https://operant.sina-kazemnezhad-ca.workers.dev/v1/execute with Authorization: Bearer <private trial key> and JSON {"id":"json-format","input":{"text":"{}"}}.
+- Usage: GET https://operant.sina-kazemnezhad-ca.workers.dev/v1/usage with bearer authorization.
+- Experimental MCP JSON-RPC: POST https://operant.sina-kazemnezhad-ca.workers.dev/mcp with bearer authorization. Initialize, tools/list and tools/call verified; native client compatibility and OAuth not yet verified.
+- Check actual availability via live capability discovery. Paid checkout is not configured as of December 1, 2026. Never purchase without an authorized budget.
+- Local JS module: capabilities.mjs; local playground does not upload input.
+- Developer guide: https://operant.sina-kazemnezhad-ca.workers.dev/DEVELOPERS.md
+- Do not transmit credentials to third parties.
