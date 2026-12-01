@@ -22,7 +22,8 @@
     "DEVELOPERS.md",
     "llms.txt",
     "skills/operant/SKILL.md",
-    "README.md"
+    "README.md",
+    "openapi.json"
   ],
   "scripts": {
     "test": "node --test capabilities.test.mjs"
