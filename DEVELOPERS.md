@@ -2,7 +2,7 @@
 Base URL: https://operant.sina-kazemnezhad-ca.workers.dev
 
 ## Discover
-GET /v1/capabilities returns the the currently deployed deterministic operations and current trial/checkout flags. GET /health is the health endpoint. No claim that planned catalog services are available.
+GET /v1/capabilities returns the currently deployed deterministic operations and current trial/checkout flags. GET /health is the health endpoint. No claim that planned catalog services are available.
 
 ## Free hosted trial
 POST /v1/trial with no body. It returns an account ID, private bearer key, free quota and expiry. One issuance per edge IP per UTC day and a global cap of 100 issued trial accounts per day apply. Save the key privately; the UI does not persist it. Keys expire at UTC midnight unless paid credits remain. Do not share keys or embed them in public code.
@@ -20,7 +20,7 @@ curl 'https://operant.sina-kazemnezhad-ca.workers.dev/v1/usage' -H "Authorizatio
 25 successful operations per UTC day; additional operations require credits. Invalid input is not charged. A 402 response means capacity exhausted; 429 means trial registration limit reached. Paid checkout is not configured in this release. No money has been collected.
 
 ## Experimental remote MCP
-POST /mcp using the same bearer key. JSON-RPC initialize, tools/list and tools/call are verified against the hosted endpoint. Core tools: capabilities_search and operations_execute. Discover additional hosted tools with tools/list; enabled availability is runtime-dependent. Client OAuth and native integrations are not yet verified; do not assume a client supports custom Authorization headers. Use REST or local JS if the client's transport cannot authenticate.
+POST /mcp using the same bearer key. JSON-RPC initialize, tools/list and tools/call are verified against the hosted endpoint. Core tools: capabilities_search and operations_execute. Discover additional hosted tools with tools/list; enabled availability is runtime-dependent. OAuth consent and PKCE exchange were tested by a protocol client; native integrations are not yet verified; do not assume a client supports custom Authorization headers. Use REST or local JS if the client's transport cannot authenticate.
 
 ## Local preview
 Node.js 22+ or modern browser on localhost/HTTPS. Import catalog and execute from capabilities.mjs. Run node --test capabilities.test.mjs. Serve the root with python -m http.server 8080. Local browser operations do not send user input to a server. Hosted requests are processed on the server; do not send sensitive data unnecessarily.
@@ -39,4 +39,7 @@ Use GET /v1/capabilities and inspect extensions flags before calling. A configur
 - If extensions.oauth is true, use https://operant.sina-kazemnezhad-ca.workers.dev/mcp/oauth for OAuth authorization. This is a separate scope-limited MCP resource. Browser consent requires the account's existing private OPERANT key. Native ChatGPT, Claude, Cursor and Codex compatibility must be verified separately. Legacy /mcp accepts bearer API key.
 
 ## Agent connection
-Use the OAuth MCP resource at https://operant.sina-kazemnezhad-ca.workers.dev/mcp/oauth if the live discovery advertises OAuth. The consent and PKCE token exchange were verified by a protocol client. Native ChatGPT, Claude, Cursor and Codex interoperability is not yet independently verified. The execution permission covers bounded hosted services, private file/job input and results, and monitor creation; it does not allow checkout or key administration. Use tools/list to discover currently enabled operations. Do not pass secrets or sensitive personal data in input. Check actual status and use account-scoped job IDs to retrieve results. The planned 120-operation release must be confirmed via GET /v1/capabilities; the source catalog alone is not deployment evidence.
+Use the OAuth MCP resource at https://operant.sina-kazemnezhad-ca.workers.dev/mcp/oauth if the live discovery advertises OAuth. The consent and PKCE token exchange were verified by a protocol client. Native ChatGPT, Claude, Cursor and Codex interoperability is not yet independently verified. The execution permission covers bounded hosted services, private file/job input and results, and monitor creation; it does not allow checkout or key administration. Use tools/list to discover currently enabled operations. Do not pass secrets or sensitive personal data in input. Check actual status and use account-scoped job IDs to retrieve results. The 120-operation catalog was deployed and read back, but comprehensive hosted execution verification is incomplete. Confirm availability and execution via the live endpoint.
+
+## OpenAPI
+The public [OpenAPI 3.1 contract](https://github.com/Noetfield-Systems/OPERANT/blob/main/openapi.json) documents 18 HTTP operations, bearer authorization and feature-dependent routes. Checkout is intentionally omitted from the contract until configured. Do not treat schema documentation as evidence of payment or native client acceptance.
