@@ -10,3 +10,8 @@ Specialized digital operations laboratory for humans and agents.
 - Local JS module: capabilities.mjs; local playground does not upload input.
 - Developer guide: https://operant.sina-kazemnezhad-ca.workers.dev/DEVELOPERS.md
 - Do not transmit credentials to third parties.
+
+- 50 deterministic hosted operations verified on 2026-12-01. Inspect live extensions flags before optional calls.
+- SDK: https://operant.sina-kazemnezhad-ca.workers.dev/sdk.mjs
+- Agent skill: https://github.com/Noetfield-Systems/OPERANT/tree/main/skills/operant
+- OAuth MCP (conditional): https://operant.sina-kazemnezhad-ca.workers.dev/mcp/oauth
