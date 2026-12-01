@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {catalog,execute} from './capabilities.mjs';
-test('all 12 examples execute',async()=>{assert.equal(catalog.length,12);for(const c of catalog)assert.ok(await execute(c.id,c.example));});
+test('all 50 examples execute',async()=>{assert.equal(catalog.length,50);for(const c of catalog)assert.ok(await execute(c.id,c.example));});
 test('JSON formatter rejects invalid input',async()=>{await assert.rejects(execute('json-format',{text:'{'}));});
 test('JSON object ordering is semantic',async()=>{assert.equal((await execute('json-diff',{before:{a:1,b:2},after:{b:2,a:1}})).equal,true);});
 test('CSV quoted newline, escaped quote, duplicate',async()=>{const r=await execute('csv-clean',{text:'name,note\nA,"hello\nworld"\nA,"hello\nworld"\nB,"say ""hi"""'});assert.equal(r.rows,2);assert.equal(r.removed,1);assert.match(r.csv,/say ""hi""/);});
@@ -11,3 +11,10 @@ test('invoice exact minor units and errors',async()=>{const r=await execute('inv
 test('network-free URL and basic schema',async()=>{await assert.rejects(execute('url-inspect',{url:'file:///etc/passwd'}));assert.equal((await execute('tool-schema-check',{schema:{type:'object',required:['missing']}})).valid,false);});
 test('fingerprint known vector',async()=>{assert.equal((await execute('sha256',{text:'abc'})).sha256,'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');});
 test('unknown and oversized rejected',async()=>{await assert.rejects(execute('toString',{}));await assert.rejects(execute('json-format',{text:'x'.repeat(70000)}));});
+test('CSV JSON conversion roundtrip',async()=>{const a=await execute('csv-to-json',{text:'name,city\nAna,NY'});assert.deepEqual(a.records,[{name:'Ana',city:'NY'}]);const b=await execute('json-to-csv',a);assert.deepEqual((await execute('csv-to-json',{text:b.csv})).records,a.records);});
+test('join and key integrity',async()=>{assert.deepEqual((await execute('dataset-join',{left:[{id:1}],right:[{id:2},{id:1}],key:'id'})).records,[{left:{id:1},right:{id:1}}]);assert.equal((await execute('dataset-keys',{records:[{id:1},{id:1},{}],key:'id'})).valid,false);});
+test('redaction only supplied literals and no secret echo in dotenv',async()=>{assert.equal((await execute('text-redact',{text:'a SECRET b',terms:['SECRET']})).text,'a [REDACTED] b');assert.deepEqual((await execute('env-inventory',{text:'KEY=secret'})).keys,['KEY']);assert.ok(!JSON.stringify(await execute('env-inventory',{text:'KEY=secret'})).includes('secret'));});
+test('tracking URL cleanup and link normalization',async()=>{assert.equal((await execute('url-canonical',{url:'https://example.com/?utm_source=ad&item=2#top'})).url,'https://example.com/?item=2');assert.deepEqual((await execute('link-dedup',{base:'https://example.com',links:['/a','/a#b','javascript:alert(1)']})).links,['https://example.com/a']);});
+test('commerce and reconciliation',async()=>{assert.equal((await execute('price-diff',{beforeMinor:1000,afterMinor:1200})).percent,20);assert.equal((await execute('catalog-check',{products:[{sku:'a',title:'x',priceMinor:-1}]})).valid,false);assert.equal((await execute('payment-reconcile',{invoices:[{id:'a',amountMinor:100}],payments:[{invoiceId:'a',amountMinor:99}]})).matches[0].differenceMinor,-1);});
+test('engineering and evidence',async()=>{assert.equal((await execute('openapi-inventory',{document:{paths:{'/health':{get:{}}}}})).count,1);assert.equal((await execute('assertion-suite',{checks:[{name:'x',expected:1,actual:2}]})).pass,false);assert.equal((await execute('agent-cost',{inputTokens:1000,outputTokens:500,inputPerMillion:1,outputPerMillion:4})).estimatedUsd,0.003);});
+test('malformed records and bounded join output',async()=>{await assert.rejects(execute('csv-to-json',{text:'a,a\n1,2'}));await assert.rejects(execute('dataset-join',{left:Array(33).fill({id:1}),right:Array(33).fill({id:1}),key:'id'}));});
