@@ -16,5 +16,7 @@ Specialized digital operations laboratory for humans and agents.
 - Agent skill: https://github.com/Noetfield-Systems/OPERANT/tree/main/skills/operant
 - OAuth MCP (conditional): https://operant.sina-kazemnezhad-ca.workers.dev/mcp/oauth
 
-- 120 operations published; check current live discovery and do not assume all examples have completed hosted acceptance.
+- 120 operations passed hosted acceptance on December 1, 2026; check current live discovery for availability.
 - OpenAPI 3.1 source: https://github.com/Noetfield-Systems/OPERANT/blob/main/openapi.json
+
+- MCP Registry manifest: https://github.com/Noetfield-Systems/OPERANT/blob/main/server.json. Registry publication requires independent readback.
