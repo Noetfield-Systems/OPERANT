@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.noetfield-systems/operant",
-  "title": "PRAXIMORA",
+  "title": "WorkSoda",
   "description": "120 digital operations for data, documents, web, engineering, commerce and agent workflows.",
   "repository": {
     "url": "https://github.com/Noetfield-Systems/OPERANT",
     "source": "github"
   },
-  "version": "0.4.1",
+  "version": "0.4.2",
   "remotes": [
     {
       "type": "streamable-http",
