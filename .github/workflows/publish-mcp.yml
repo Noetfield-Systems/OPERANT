@@ -1,4 +1,4 @@
-name: Publish OPERANT to official MCP Registry
+name: Publish PRAXIMORA to official MCP Registry
 on:
   workflow_dispatch:
   push:
@@ -29,7 +29,7 @@ jobs:
           import json,urllib.request
           base="https://operant.sina-kazemnezhad-ca.workers.dev"
           with urllib.request.urlopen(base+"/v1/capabilities",timeout=20) as r: x=json.load(r)
-          assert len(x["capabilities"])==120 and x["extensions"]["oauth"]
+          assert len(x["capabilities"])==120 and x["extensions"]["oauth"] and x.get("brand")=="PRAXIMORA"
           with urllib.request.urlopen(base+"/.well-known/oauth-protected-resource/mcp/oauth",timeout=20) as r: m=json.load(r)
           assert m["resource"]==base+"/mcp/oauth"
           PY
@@ -47,7 +47,7 @@ jobs:
       - name: Publish through GitHub OIDC if version not already listed
         run: |
           set -euo pipefail
-          url="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.noetfield-systems%2Foperant/versions/0.4.0"
+          url="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.noetfield-systems%2Foperant/versions/0.4.1"
           code=$(curl -sS -o /tmp/operant-existing.json -w '%{http_code}' "$url")
           if [ "$code" = 404 ]; then
             ./mcp-publisher login github-oidc
@@ -59,14 +59,14 @@ jobs:
       - name: Independent registry readback
         run: |
           set -euo pipefail
-          curl --retry 5 --retry-all-errors -fLsS "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.noetfield-systems%2Foperant/versions/0.4.0" -o registry-receipt.json
+          curl --retry 5 --retry-all-errors -fLsS "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.noetfield-systems%2Foperant/versions/0.4.1" -o registry-receipt.json
           python3 - <<'PY'
           import json
           r=json.load(open("registry-receipt.json"))
           s=r.get("server",r)
-          assert s["name"]=="io.github.noetfield-systems/operant" and s["version"]=="0.4.0"
+          assert s["name"]=="io.github.noetfield-systems/operant" and s["version"]=="0.4.1" and s["title"]=="PRAXIMORA"
           assert any(x["url"]=="https://operant.sina-kazemnezhad-ca.workers.dev/mcp/oauth" and x["type"]=="streamable-http" for x in s["remotes"])
-          print("OPERANT official MCP Registry publication VERIFIED")
+          print("PRAXIMORA official MCP Registry publication VERIFIED")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
