@@ -1,8 +1,8 @@
 ---
 name: operant
-description: Discover and execute PRAXIMORA's specialized digital capabilities. Use live capability discovery; never assume a planned feature is available.
+description: Discover and execute WorkSoda's specialized digital capabilities. Use live capability discovery; never assume a planned feature is available.
 ---
-# PRAXIMORA
+# WorkSoda
 1. GET https://operant.sina-kazemnezhad-ca.workers.dev/v1/capabilities
 2. Use a private account bearer key provided by its owner or request the free temporary trial on the official origin. Never copy keys into prompts, source code, logs or public channels. Save trial key securely; it expires at UTC midnight unless the account has paid history.
 3. POST /v1/execute with {"id":"<discovered capability id>","input":{...}}. Respect free capacity and the account owner's spending limits. Do not buy capacity without authorized budget.
