@@ -1,7 +1,7 @@
 {
-  "name": "PRAXIMORA",
-  "version": "0.4.1",
-  "description": "Specialized digital operations for humans and agents",
+  "name": "WorkSoda",
+  "version": "0.4.2",
+  "description": "Ready-to-run tools for your AI",
   "status": "brand-release",
   "hostedApiAvailable": true,
   "remoteMcpAvailable": true,
@@ -1993,5 +1993,9 @@
     "verifyAvailabilityAt": "https://operant.sina-kazemnezhad-ca.workers.dev/v1/capabilities"
   },
   "note": "120 operations verified on prior live release. Consult live discovery for current availability.",
-  "formerName": "OPERANT"
+  "formerName": "PRAXIMORA",
+  "legacyNames": [
+    "OPERANT",
+    "PRAXIMORA"
+  ]
 }
