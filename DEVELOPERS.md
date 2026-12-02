@@ -1,4 +1,4 @@
-# PRAXIMORA developer guide — early live preview
+# WorkSoda developer guide — early live preview
 Base URL: https://operant.sina-kazemnezhad-ca.workers.dev
 
 ## Discover
@@ -48,4 +48,6 @@ The public [OpenAPI 3.1 contract](https://github.com/Noetfield-Systems/OPERANT/b
 The 120-operation release passed hosted examples, OAuth/PKCE, UWEE HTTP, Workers AI, file storage, queued jobs, scheduled monitoring, and desktop/mobile acceptance. The official MCP Registry manifest and publication workflow are present; listing is not claimed until independently verified.
 
 ## Brand migration
-PRAXIMORA is the same service formerly called OPERANT. The current HTTPS origin, API paths, OAuth issuer/audience, scope `operant:execute`, and legacy `OPERANT_API_KEY` variable remain valid. New SDK users can import `Praximora` (alias of `Operant`); CLI accepts `PRAXIMORA_API_KEY` as well. No key migration is necessary.
+WorkSoda is the same service formerly called OPERANT. The current HTTPS origin, API paths, OAuth issuer/audience, scope `operant:execute`, and legacy `OPERANT_API_KEY` variable remain valid. New SDK users can import `WorkSoda` (alias of `Operant`); CLI accepts `WORKSODA_API_KEY` as well. No key migration is necessary.
+
+WorkSoda is the current public brand, previously PRAXIMORA and OPERANT. Legacy identifiers and credentials remain compatible. Start free; paid capacity is not yet configured.
