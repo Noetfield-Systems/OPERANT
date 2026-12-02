@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "PRAXIMORA",
-    "version": "0.4.1",
-    "description": "Specialized digital capability API. Discover live availability before executing. Hosted features have bounded free capacity. Authentication requires a private account key. Checkout is not included until live payment commissioning. Formerly OPERANT; the existing endpoint and account authorization remain unchanged."
+    "title": "WorkSoda",
+    "version": "0.4.2",
+    "description": "Specialized digital capability API. Discover live availability before executing. Hosted features have bounded free capacity. Authentication requires a private account key. Checkout is not included until live payment commissioning. Formerly OPERANT and PRAXIMORA; the existing endpoint and account authorization remain unchanged."
   },
   "servers": [
     {
