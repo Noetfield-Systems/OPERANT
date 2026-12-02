@@ -1,4 +1,4 @@
-# PRAXIMORA
+# WorkSoda
 Specialized digital operations laboratory for humans and agents.
 - Site: https://operant.sina-kazemnezhad-ca.workers.dev
 - Live capability discovery: https://operant.sina-kazemnezhad-ca.workers.dev/v1/capabilities
@@ -21,4 +21,6 @@ Specialized digital operations laboratory for humans and agents.
 
 - MCP Registry manifest: https://github.com/Noetfield-Systems/OPERANT/blob/main/server.json. Registry publication requires independent readback.
 
-- Public brand: PRAXIMORA (formerly OPERANT). Existing host, bearer keys, operation IDs and OAuth scope operant:execute are unchanged. Existing registry namespace is a compatibility identifier.
+- Public brand: WorkSoda (formerly OPERANT). Existing host, bearer keys, operation IDs and OAuth scope operant:execute are unchanged. Existing registry namespace is a compatibility identifier.
+
+WorkSoda is the current public brand, previously PRAXIMORA and OPERANT. Legacy identifiers and credentials remain compatible. Start free; paid capacity is not yet configured.
