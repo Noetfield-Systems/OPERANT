@@ -1,7 +1,7 @@
 {
   "name": "@noetfield/operant",
-  "version": "0.4.0",
-  "description": "OPERANT deterministic operations and hosted capability client",
+  "version": "0.4.1",
+  "description": "PRAXIMORA deterministic operations and hosted capability client (formerly OPERANT)",
   "type": "module",
   "private": true,
   "engines": {
@@ -12,7 +12,8 @@
     "./capabilities": "./capabilities.mjs"
   },
   "bin": {
-    "operant": "./cli.mjs"
+    "operant": "./cli.mjs",
+    "praximora": "./cli.mjs"
   },
   "files": [
     "sdk.mjs",
