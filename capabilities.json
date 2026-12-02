@@ -1,8 +1,8 @@
 {
-  "name": "OPERANT",
-  "version": "0.4.0",
+  "name": "PRAXIMORA",
+  "version": "0.4.1",
   "description": "Specialized digital operations for humans and agents",
-  "status": "release-candidate",
+  "status": "brand-release",
   "hostedApiAvailable": true,
   "remoteMcpAvailable": true,
   "paymentsAvailable": false,
@@ -1979,7 +1979,7 @@
   ],
   "docs": "./DEVELOPERS.md",
   "privacy": "Local playground does not transmit input. Hosted calls are processed server-side.",
-  "remoteMcpStatus": "experimental JSON-RPC; native client compatibility and OAuth unverified",
+  "remoteMcpStatus": "OAuth/PKCE and MCP protocol execution verified on prior release; native client interoperability unverified",
   "hosted": {
     "origin": "https://operant.sina-kazemnezhad-ca.workers.dev",
     "discovery": "https://operant.sina-kazemnezhad-ca.workers.dev/v1/capabilities",
@@ -1992,5 +1992,6 @@
     "authentication": "bearer trial key",
     "verifyAvailabilityAt": "https://operant.sina-kazemnezhad-ca.workers.dev/v1/capabilities"
   },
-  "note": "120 executable source operations; inspect live discovery for deployed availability. Distinct from the 120 initial market candidates."
+  "note": "120 operations verified on prior live release. Consult live discovery for current availability.",
+  "formerName": "OPERANT"
 }
